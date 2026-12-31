@@ -1,0 +1,1072 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BTS B-nya Quiz</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #faf7ff, #eee3ff);
+    color: #35234b;
+    min-height: 100vh;
+}
+
+.container {
+    width: 92%;
+    max-width: 1050px;
+    margin: auto;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 0;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #684b91;
+}
+
+.logo span {
+    color: #a17bd5;
+}
+
+.nav-text {
+    color: #9585a8;
+    font-size: 13px;
+}
+
+.page {
+    display: none;
+    animation: fade .4s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero {
+    background: white;
+    border-radius: 30px;
+    padding: 55px 40px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 30px;
+    box-shadow: 0 15px 40px rgba(100,70,150,.10);
+}
+
+.tag {
+    display: inline-block;
+    background: #f1e8ff;
+    color: #67458e;
+    padding: 10px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 62px);
+    line-height: 1.1;
+    margin: 25px 0 15px;
+}
+
+.hero h1 span {
+    color: #a17bd5;
+}
+
+.hero p {
+    color: #91869c;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.name-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #e3d9ed;
+    border-radius: 14px;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #a17bd5;
+}
+
+button {
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+}
+
+.primary {
+    background: linear-gradient(120deg, #ad8ae7, #7950bd);
+    color: white;
+    border: none;
+    padding: 16px 22px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px #9871cb55;
+}
+
+.hero-art {
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle, #ffffff, #d9c1ff, #a77cdd);
+    box-shadow: 0 15px 40px #9871cb44;
+}
+
+.hero-art span {
+    font-size: 75px;
+    filter: drop-shadow(0 5px 8px #8955c9);
+}
+
+.quiz-box {
+    max-width: 750px;
+    margin: 25px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(100,70,150,.10);
+}
+
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.quiz-label {
+    background: #f0e7ff;
+    color: #694b91;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.timer {
+    font-weight: bold;
+    color: #7654a5;
+}
+
+.quiz-info {
+    display: flex;
+    justify-content: space-between;
+    color: #92849e;
+    font-size: 13px;
+    margin: 25px 0 10px;
+}
+
+.progress {
+    height: 9px;
+    background: #eee7f7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #c2a4f1, #8154c2);
+    transition: .3s;
+}
+
+.question-visual {
+    text-align: center;
+    font-size: 65px;
+    margin: 30px 0 15px;
+}
+
+.question {
+    text-align: center;
+    font-size: 24px;
+    line-height: 1.4;
+    margin-bottom: 25px;
+}
+
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.answer {
+    background: #fcfaff;
+    border: 1px solid #e7ddf2;
+    border-radius: 13px;
+    padding: 17px;
+    color: #49365e;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: left;
+    transition: .2s;
+}
+
+.answer:hover:not(:disabled) {
+    background: #f1e8ff;
+    border-color: #a17bd5;
+}
+
+.answer.correct {
+    background: #e5f7eb;
+    border-color: #76bd8c;
+    color: #287447;
+}
+
+.answer.wrong {
+    background: #ffe9ef;
+    border-color: #dc8da5;
+    color: #a13d5e;
+}
+
+.answer:disabled {
+    cursor: default;
+}
+
+.feedback {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 20px;
+    min-height: 25px;
+}
+
+.quiz-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.secondary {
+    background: #f0e7ff;
+    color: #694b91;
+    border: none;
+    padding: 15px 20px;
+    border-radius: 13px;
+    font-weight: bold;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.result-box {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 40px 30px;
+    text-align: center;
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(100,70,150,.10);
+}
+
+.result-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.result-box h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.result-box p {
+    color: #92849e;
+    line-height: 1.6;
+}
+
+.score {
+    color: #9871d2;
+    font-size: 60px;
+    font-weight: bold;
+    margin: 20px 0 5px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.stat {
+    background: #f3edfc;
+    border-radius: 15px;
+    padding: 17px 5px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 23px;
+    color: #694b91;
+    margin-bottom: 5px;
+}
+
+.stat small {
+    color: #92849e;
+}
+
+.result-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+footer {
+    text-align: center;
+    color: #91849e;
+    font-size: 12px;
+    line-height: 1.7;
+    padding: 30px 0;
+}
+
+@media (max-width: 650px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 30px 22px;
+    }
+
+    .hero-art {
+        width: 180px;
+        height: 180px;
+    }
+
+    .hero-art span {
+        font-size: 60px;
+    }
+
+    .answers {
+        grid-template-columns: 1fr;
+    }
+
+    .quiz-box {
+        padding: 23px 17px;
+    }
+
+    .quiz-actions {
+        flex-direction: column;
+    }
+
+    .stats {
+        gap: 6px;
+    }
+
+    .nav-text {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<nav>
+    <div class="logo">BTS 💜 <span>QUIZ</span></div>
+    <div class="nav-text">QUIZ BUKAN SEMBARANG QUIZ</div>
+</nav>
+
+<section id="homePage" class="page active">
+
+    <div class="hero">
+
+        <div>
+
+            <span class="tag">✦ WELCOME, ARMY!</span>
+
+            <h1>
+                Mari quiz tentang <span>BTS!</span>
+            </h1>
+
+            <p>
+                Cari tau seberapa kenal kalian dengan BTS
+            </p>
+
+            <div class="name-form">
+
+                <input
+                    type="text"
+                    id="playerName"
+                    placeholder="Enter your name..."
+                    maxlength="20"
+                >
+
+                <button class="primary" onclick="startQuiz()">
+                    MARI KITA MULAI ✦
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="hero-art">
+            <span>💜</span>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="quizPage" class="page">
+
+    <div class="quiz-box">
+
+        <div class="quiz-header">
+
+            <span class="quiz-label">💜 QUIZ BTS</span>
+
+            <span class="timer" id="timer">
+                ⏱ 5
+            </span>
+
+        </div>
+
+        <div class="quiz-info">
+
+            <span id="questionNumber">
+                QUESTION 1 / 10
+            </span>
+
+            <span id="scoreLabel">
+                SCORE: 0
+            </span>
+
+        </div>
+
+        <div class="progress">
+
+            <div class="progress-fill" id="progress"></div>
+
+        </div>
+
+        <div class="question-visual" id="questionVisual">
+            💜
+        </div>
+
+        <h2 class="question" id="questionText">
+            Question goes here
+        </h2>
+
+        <div class="answers" id="answerArea"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <div class="quiz-actions">
+
+            <button class="secondary" onclick="quitQuiz()">
+                KELUAR
+            </button>
+
+            <button
+                class="primary"
+                id="nextButton"
+                onclick="nextQuestion()"
+                disabled
+            >
+                SELANJUTNYA →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="resultPage" class="page">
+
+    <div class="result-box">
+
+        <div class="result-icon" id="resultIcon">
+            💜
+        </div>
+
+        <h2 id="resultTitle">
+            Amazing, ARMY!
+        </h2>
+
+        <p id="resultMessage"></p>
+
+        <div class="score" id="finalScore">
+            0
+        </div>
+
+        <p>TOTAL POINTS</p>
+
+        <div class="stats">
+
+            <div class="stat">
+                <strong id="correctCount">0</strong>
+                <small>Correct</small>
+            </div>
+
+            <div class="stat">
+                <strong id="wrongCount">0</strong>
+                <small>Wrong</small>
+            </div>
+
+            <div class="stat">
+                <strong id="accuracy">0%</strong>
+                <small>Accuracy</small>
+            </div>
+
+        </div>
+
+        <div class="result-actions">
+
+            <button class="primary" onclick="restartQuiz()">
+                MAIN LAGI ↻
+            </button>
+
+            <button class="secondary" onclick="backHome()">
+                KEMBALI KE AWAL
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    Quiz BTS yang dibuat untuk memenuhi tugas mata kuliah
+    Pemrogaman Web Dasar
+</footer>
+
+</div>
+
+<script>
+
+const questions = [
+
+    {
+        question: "Apa nama album studio pertama mereka??",
+        answers: ["Wake Up", "Dark & Wild", "O!RUL8,2?", "Youth"],
+        correct: 1
+    },
+
+    {
+        question: "Apa kepanjangan dari nama fandom resmi BTS, yaitu ARMY?",
+        answers: [ "Amazing Representative M.C. for Youth", 
+                    "Adorable Royal Music for Youth", 
+                    " Adorable Representative M.C. for Youth", 
+                    "Always Remember My Youth"],
+        correct: 2
+    },
+
+    {
+        question: "Lagu berbahasa Inggris pertama BTS yang berhasil memuncaki tangga lagu Billboard Hot 100 adalah...",
+        answers: ["Butter", "Permission to Dance", "Dynamite", "Boy With Luv"],
+        correct: 2
+    },
+
+    {
+        question: "Siapakah anggota BTS yang pertama kali menjalani wajib militer pada Desember 2022?",
+        answers: ["RM", "J-Hope", "Jin", "Suga"],
+        correct: 2
+    },
+
+    {
+        question: "Pada tanggal berapa BTS resmi debut?",
+        answers: [
+            "13 Juni 2013",
+            "13 Juli 2013",
+            "12 Juni 2012",
+            "13 Mei 2013"
+        ],
+        correct: 0
+    },
+
+    {
+        question: "Di kota manakah Jimin dan Jungkook sama-sama lahir?",
+        answers: ["Daegu", "Busan", "Gwangju", "Ilsan"],
+        correct: 1
+    },
+
+    {
+        question: "Dalam proyek karakter BT21 yang berkolaborasi dengan LINE Friends, karakter mana yang diciptakan oleh J-HOPE?",
+        answers: ["Koya", "Shooky", "Mang", "Tata"],
+        correct: 2
+    },
+
+    {
+        question: " Di album manakah lagu ikonik BTS yang berjudul 'Dope' (Jjoreo) pertama kali dirilis?",
+        answers: [
+            "The Most Beautiful Moment in Life, Pt. 1",
+            "Map of the Soul: 7",
+            "The Most Beautiful Moment in Life, Pt. 2",
+            "Dark & Wild"
+        ],
+        correct: 0
+    },
+
+    {
+        question: "Siapa yang mengatakan 'I'm Worldwide handsome'",
+        answers: ["Jin", "RM", "V", "Jungkook"],
+        correct: 0
+    },
+    {
+        question: "Siapa yang mengatakan 'I'm your hope, you're my hope''",
+        answers: ["Jimin", "J-Hope", "SUGA", "RM"],
+        correct: 1
+    },
+    {
+        question: "Siapa yang mengatakan 'Niko niko nii'",
+        answers: ["Jungkook", "Jin", "J-Hope", "V"],
+        correct: 3
+    },
+    {
+        question: "Siapa yang mengatakan 'Hey, stop it!'",
+        answers: ["Jimin", "RM", "Jungkook", "Jin"],
+        correct: 3
+    },
+    {
+        question: "Siapa yang mengatakan 'Jimin, you got no jams'",
+        answers: ["Jin", "RM", "V", "Jungkook"],
+        correct: 1
+    },
+    {
+        question: "Siapa yang mengatakan 'J-HOOOOOOOPE!!!'",
+        answers: ["J-Hope", "Jin", "SUGA", "Jimin"],
+        correct: 2
+    },
+    {
+        question: "Siapa yang mengatakan 'I love your sexy brain'",
+        answers: ["Jin", "Jungkook", "RM", "V"],
+        correct: 0
+    },
+    {
+        question: "Siapa yang mengatakan 'Excuse meeee'",
+        answers: ["Jimin", "V", "Jin", "SUGA"],
+        correct: 0
+    },
+    {
+        question: "Siapa yang mengatakan 'Night Apple is poison apple'",
+        answers: ["Jungkook", "Jin", "RM", "J-Hope"],
+        correct: 0
+    },
+    {
+        question: "Siapa yang mengatakan 'Sorry army, sorry BTS, holy sh*t!'",
+        answers: ["J-Hope", "Jin", "RM", "V"],
+        correct: 3
+    },
+    {
+        question: "Siapa yang mengatakan 'I love my height'",
+        answers: ["RM", "Jin", "Jimin", "V"],
+        correct: 0
+    },
+    {
+        question: "Siapa yang mengatakan 'I'm shy'",
+        answers: ["Jungkook", "V", "Jimin", "Jin"],
+        correct: 2
+    },
+    {
+        question: "Siapa yang mengatakan 'You like this chain...? 3 Dollars'",
+        answers: ["SUGA", "Jin", "J-Hope", "RM"],
+        correct: 0
+    },
+    {
+        question: "Siapa yang mengatakan 'I know her face, but I don't know her name'",
+        answers: ["Jungkook", "Jimin", "RM", "V"],
+        correct: 0
+    },
+    {
+        question: "Siapa yang mengatakan 'Calm down my daughter'",
+        answers: ["Jin", "J-Hope", "RM", "SUGA"],
+        correct: 1
+    },
+    {
+        question: "Siapa yang mengatakan 'Ooo party party yeah'",
+        answers: ["J-Hope", "Jin", "Jungkook", "V"],
+        correct: 2
+    },
+    {
+        question: "Siapa yang mengatakan 'Important Businesseu'",
+        answers: ["RM", "Jin", "SUGA", "J-Hope"],
+        correct: 3
+    },
+    {
+        question: "Siapa yang mengatakan 'Nia gara pho-pho'",
+        answers: ["Jungkook", "Jimin", "Jin", "V"],
+        correct: 3
+    },
+    {
+        question: "Siapa yang mengatakan 'Lachimolala'",
+        answers: ["Jimin", "Jin", "RM", "J-Hope"],
+        correct: 0
+    },
+    {
+        question: "Siapa yang mengatakan 'Jungkook English is so cute'",
+        answers: ["RM", "Jin", "V", "Jimin"],
+        correct: 0
+    }
+];
+
+let player = "";
+let currentQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let correct = 0;
+let wrong = 0;
+let timeLeft = 5;
+let timer;
+let answered = false;
+
+function showPage(pageId) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    window.scrollTo(0, 0);
+
+}
+
+function startQuiz() {
+
+    const name = document.getElementById("playerName").value.trim();
+
+    if (name === "") {
+        alert("Silakan masukkan nama kamu terlebih dahulu!");
+        return;
+    }
+
+    player = name;
+
+    currentQuestions = [...questions]
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 10);
+
+    currentIndex = 0;
+    score = 0;
+    correct = 0;
+    wrong = 0;
+
+    showPage("quizPage");
+
+    loadQuestion();
+}
+
+function loadQuestion() {
+
+    clearInterval(timer);
+
+    answered = false;
+    timeLeft = 5;
+
+    const q = currentQuestions[currentIndex];
+
+    document.getElementById("questionNumber").textContent =
+        `QUESTION ${currentIndex + 1} / ${currentQuestions.length}`;
+
+    document.getElementById("scoreLabel").textContent =
+        `SCORE: ${score}`;
+
+    document.getElementById("progress").style.width =
+        `${currentIndex / currentQuestions.length * 100}%`;
+
+    document.getElementById("questionVisual").textContent =
+        q.visual;
+
+    document.getElementById("questionText").textContent =
+        q.question;
+
+    document.getElementById("feedback").textContent = "";
+
+    const nextButton = document.getElementById("nextButton");
+
+    nextButton.disabled = true;
+
+    nextButton.textContent =
+        currentIndex === currentQuestions.length - 1
+        ? "LIHAT HASIL →"
+        : "SELANJUTNYA →";
+
+    const options = q.answers.map((answer, index) => ({
+        answer: answer,
+        index: index
+    })).sort(() => Math.random() - 0.5);
+
+    const answerArea = document.getElementById("answerArea");
+
+    answerArea.innerHTML = "";
+
+    options.forEach(option => {
+
+        const button = document.createElement("button");
+
+        button.className = "answer";
+
+        button.textContent = option.answer;
+
+        button.dataset.index = option.index;
+
+        button.onclick = () => checkAnswer(option.index);
+
+        answerArea.appendChild(button);
+
+    });
+
+    document.getElementById("timer").textContent =
+        `⏱ ${timeLeft}`;
+
+    timer = setInterval(() => {
+
+        timeLeft--;
+
+        document.getElementById("timer").textContent =
+            `⏱ ${timeLeft}`;
+
+        if (timeLeft <= 0) {
+
+            clearInterval(timer);
+
+            checkAnswer(-1);
+
+        }
+
+    }, 1000);
+
+}
+
+function checkAnswer(selected) {
+
+    if (answered) return;
+
+    answered = true;
+
+    clearInterval(timer);
+
+    const q = currentQuestions[currentIndex];
+
+    const buttons = document.querySelectorAll(".answer");
+
+    buttons.forEach(button => {
+
+        button.disabled = true;
+
+        const answerIndex = Number(button.dataset.index);
+
+        if (answerIndex === q.correct) {
+
+            button.classList.add("correct");
+
+        }
+
+        if (answerIndex === selected && selected !== q.correct) {
+
+            button.classList.add("wrong");
+
+        }
+
+    });
+
+    const feedback = document.getElementById("feedback");
+
+    if (selected === q.correct) {
+
+        correct++;
+
+        score += Math.max(10, timeLeft * 5);
+
+        feedback.textContent =
+            "✨ Waw keren, congrats ya!";
+
+        feedback.style.color = "#27845b";
+
+    } else {
+
+        wrong++;
+
+        feedback.textContent = selected === -1
+            ? "⏰ tetot Waktu habis!"
+            : "❌ Maaf, jawaban Anda salah.";
+
+        feedback.style.color = "#c44f72";
+
+    }
+
+    document.getElementById("scoreLabel").textContent =
+        `SCORE: ${score}`;
+
+    document.getElementById("progress").style.width =
+        `${(currentIndex + 1) / currentQuestions.length * 100}%`;
+
+    document.getElementById("nextButton").disabled = false;
+
+}
+
+function nextQuestion() {
+
+    if (!answered) return;
+
+    currentIndex++;
+
+    if (currentIndex < currentQuestions.length) {
+
+        loadQuestion();
+
+    } else {
+
+        showResult();
+
+    }
+
+}
+
+function showResult() {
+
+    clearInterval(timer);
+
+    const percentage = Math.round(
+        correct / currentQuestions.length * 100
+    );
+
+    let title = "Keep Learning, ARMY!";
+    let icon = "💜";
+    let message = "Terus belajar dan kenali BTS lebih jauh!";
+
+    if (percentage >= 90) {
+
+        title = "Purple Blood ARMY!";
+        icon = "👑";
+        message = "Wah! Pengetahuan BTS kamu luar biasa!";
+
+    } else if (percentage >= 70) {
+
+        title = "Dedicated ARMY!";
+        icon = "💜";
+        message = "Keren! Kamu mengenal BTS dengan baik!";
+
+    } else if (percentage >= 50) {
+
+        title = "Casual ARMY!";
+        icon = "✨";
+        message = "Good job! Terus tingkatkan pengetahuanmu!";
+
+    }
+
+    document.getElementById("resultIcon").textContent = icon;
+
+    document.getElementById("resultTitle").textContent = title;
+
+    document.getElementById("resultMessage").textContent =
+        `${message} Good job, ${player}!`;
+
+    document.getElementById("finalScore").textContent = score;
+
+    document.getElementById("correctCount").textContent = correct;
+
+    document.getElementById("wrongCount").textContent = wrong;
+
+    document.getElementById("accuracy").textContent =
+        percentage + "%";
+
+    showPage("resultPage");
+
+}
+
+function restartQuiz() {
+
+    currentQuestions = [...questions]
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 10);
+
+    currentIndex = 0;
+    score = 0;
+    correct = 0;
+    wrong = 0;
+
+    showPage("quizPage");
+
+    loadQuestion();
+
+}
+
+function backHome() {
+
+    clearInterval(timer);
+
+    showPage("homePage");
+
+}
+
+function quitQuiz() {
+
+    const confirmation = confirm(
+        "Apakah kamu yakin ingin keluar dari kuis?"
+    );
+
+    if (confirmation) {
+
+        clearInterval(timer);
+
+        showPage("homePage");
+
+    }
+
+}
+
+document.getElementById("playerName").addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Enter") {
+
+            startQuiz();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
